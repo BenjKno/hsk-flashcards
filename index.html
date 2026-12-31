@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>HSK 1–9 (3.0) Interactive Flashcards & Dictionary — 10,976 Words</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1995,7 +1998,7 @@
     /* TOP MENU ROW: REVIEW | PRACTICE | ALL WORDS | SETTINGS | RESET */
     .retro-topbar {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
       gap: 6px;
       flex-shrink: 0;
     }
@@ -3757,6 +3760,46 @@
     }
     .stats-fc-num { font-size: clamp(10.5px, 2.8vw, 12px); font-weight: 800; color: var(--text); line-height: 1.15; }
     .stats-fc-day { font-size: clamp(7.5px, 2vw, 8.5px); color: var(--text-muted); margin-top: 1px; line-height: 1.1; }
+
+    /* === Fullscreen Button & Phone Focus Fullscreen Mode === */
+    .btn-fullscreen-top {
+      min-width: 38px;
+      padding: 8px 10px;
+      font-size: 14px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-fullscreen-top.is-active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    body.is-fullscreen .retro-subbar,
+    body.is-fullscreen .retro-ctrl-row,
+    body.is-fullscreen .retro-hud-bar {
+      display: none !important;
+    }
+    body.is-fullscreen .container {
+      padding-top: max(8px, env(safe-area-inset-top));
+      padding-bottom: max(10px, env(safe-area-inset-bottom));
+    }
+    @media (max-width: 720px) {
+      .btn-fullscreen-top {
+        flex: 0 0 auto !important;
+        min-width: 28px;
+        padding: 6px 6px !important;
+        font-size: 12px !important;
+      }
+    }
+    @media (max-width: 360px) {
+      .btn-fullscreen-top {
+        min-width: 24px;
+        padding: 6px 4px !important;
+        font-size: 11px !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -3768,6 +3811,7 @@
       <button type="button" class="retro-nav-btn tab-btn" id="dictTabBtn" data-tab="dict" role="tab"><span class="lbl-full">ALL WORDS (497)</span><span class="lbl-short">WORDS</span></button>
       <button type="button" class="retro-nav-btn" id="openSettingsBtn">SETTINGS</button>
       <button type="button" class="retro-nav-btn btn-reset-top" id="openResetBtn">RESET</button>
+      <button type="button" class="retro-nav-btn btn-fullscreen-top" id="fullscreenBtn" title="Toggle Fullscreen / Focus Mode" aria-label="Toggle fullscreen" aria-pressed="false">⛶</button>
     </nav>
 
     <!-- SECOND ROW: HSK LEVEL SELECTABLE BOXES + COMPACT HUD STATS -->
@@ -7897,6 +7941,58 @@
       document.getElementById('cancelResetBtn').addEventListener('click', closeReset);
       document.getElementById('cancelResetBtn2').addEventListener('click', closeReset);
       resetModal.addEventListener('click', (e) => { if (e.target === resetModal) closeReset(); });
+      // Fullscreen / Phone Focus Fullscreen toggle
+      const fsBtn = document.getElementById('fullscreenBtn');
+      const getNativeFsEl = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+      const syncFullscreenUI = () => {
+        const active = !!getNativeFsEl() || document.body.classList.contains('is-fullscreen');
+        if (fsBtn) {
+          fsBtn.classList.toggle('is-active', active);
+          fsBtn.textContent = active ? '✕' : '⛶';
+          fsBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          fsBtn.title = active ? 'Exit Fullscreen' : 'Toggle Fullscreen / Focus Mode';
+        }
+      };
+      if (fsBtn) {
+        fsBtn.addEventListener('click', async () => {
+          const isCurrentlyActive = !!getNativeFsEl() || document.body.classList.contains('is-fullscreen');
+          if (isCurrentlyActive) {
+            document.body.classList.remove('is-fullscreen');
+            try {
+              if (document.fullscreenElement && document.exitFullscreen) await document.exitFullscreen();
+              else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+            } catch (e) {}
+            syncFullscreenUI();
+            return;
+          }
+          document.body.classList.add('is-fullscreen');
+          let nativeOk = false;
+          try {
+            const el = document.documentElement;
+            if (el.requestFullscreen) {
+              await el.requestFullscreen({ navigationUI: 'hide' });
+              nativeOk = true;
+            } else if (el.webkitRequestFullscreen) {
+              el.webkitRequestFullscreen();
+              nativeOk = true;
+            }
+          } catch (e) {}
+          syncFullscreenUI();
+          if (!nativeOk) {
+            const isIOS = /iPad|iPhone|iPod/i.test(navigator.userAgent || '');
+            showToast(isIOS ? 'Focus Fullscreen ON (Add to Home Screen on iOS for full edge-to-edge)' : 'Focus Fullscreen ON');
+          }
+        });
+      }
+      const onNativeFsChange = () => {
+        if (!getNativeFsEl()) {
+          document.body.classList.remove('is-fullscreen');
+        }
+        syncFullscreenUI();
+      };
+      document.addEventListener('fullscreenchange', onNativeFsChange);
+      document.addEventListener('webkitfullscreenchange', onNativeFsChange);
+
       // Analytics modal
       const statsModal = document.getElementById('statsModal');
       const openStats = () => {
