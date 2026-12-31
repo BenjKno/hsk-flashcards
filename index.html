@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -3798,6 +3798,32 @@
         min-width: 24px;
         padding: 6px 4px !important;
         font-size: 11px !important;
+      }
+    }
+
+    /* === Prevent Accidental Mobile Double-Tap, Pinch & Input Auto-Zoom === */
+    html, body, button, a, input, select, textarea, .retro-panel, .hud-chip, .cat-menu-trigger, .cat-menu-item {
+      touch-action: manipulation;
+    }
+    html, body {
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior: none;
+    }
+    @supports (-webkit-touch-callout: none) {
+      input[type="text"],
+      input[type="number"],
+      textarea,
+      select,
+      .select-ctrl,
+      .search-input,
+      .passcode-textarea,
+      .card-note-editor textarea,
+      .audio-url-input {
+        font-size: 16px !important;
+      }
+      .retro-mini-toolbar .select-ctrl {
+        font-size: 16px !important;
+        padding: 1px 4px !important;
       }
     }
   </style>
@@ -7992,6 +8018,21 @@
       };
       document.addEventListener('fullscreenchange', onNativeFsChange);
       document.addEventListener('webkitfullscreenchange', onNativeFsChange);
+
+      // Prevent accidental pinch-zoom & rapid double-tap zoom on touch phones
+      document.addEventListener('gesturestart', (e) => { e.preventDefault(); }, { passive: false });
+      document.addEventListener('gesturechange', (e) => { e.preventDefault(); }, { passive: false });
+      let lastTouchEndTs = 0;
+      document.addEventListener('touchend', (e) => {
+        if (e.touches && e.touches.length > 0) return;
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        const now = Date.now();
+        if (now - lastTouchEndTs <= 300) {
+          e.preventDefault();
+        }
+        lastTouchEndTs = now;
+      }, { passive: false });
 
       // Analytics modal
       const statsModal = document.getElementById('statsModal');
