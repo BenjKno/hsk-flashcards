@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>HSK 1–9 (3.0) Interactive Flashcards & Dictionary — 10,976 Words</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -3809,22 +3809,266 @@
       -webkit-text-size-adjust: 100%;
       overscroll-behavior: none;
     }
-    @supports (-webkit-touch-callout: none) {
-      input[type="text"],
-      input[type="number"],
-      textarea,
-      select,
-      .select-ctrl,
-      .search-input,
-      .passcode-textarea,
-      .card-note-editor textarea,
-      .audio-url-input {
-        font-size: 16px !important;
+    /* === Fluid Text Scaling for Sort, Status & Words Search Controls === */
+    .retro-mini-toolbar .select-ctrl,
+    #view-dict .select-ctrl {
+      font-size: clamp(9.5px, 2.65vw, 12px) !important;
+      padding: 4px 6px !important;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    #view-dict .search-input {
+      font-size: clamp(10.5px, 2.85vw, 13px) !important;
+      padding: 6px 28px 6px 9px !important;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    #view-dict .search-input::placeholder {
+      font-size: clamp(10px, 2.65vw, 12.5px);
+    }
+    @media (max-width: 720px) {
+      #view-dict .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      #view-dict .search-wrap {
+        flex: 1 1 100%;
+        width: 100%;
+        min-width: 0;
+      }
+      #view-dict .select-ctrl {
+        flex: 1 1 0;
+        min-width: 0;
       }
       .retro-mini-toolbar .select-ctrl {
-        font-size: 16px !important;
-        padding: 1px 4px !important;
+        flex: 1 1 0;
+        min-width: 0;
       }
+      .dict-cell-head-mobile {
+        flex-wrap: wrap;
+        gap: 3px;
+      }
+      .dict-cell-head-mobile .badge,
+      .d-status .badge {
+        font-size: clamp(8.5px, 2.3vw, 10px) !important;
+        padding: 2px 5px !important;
+      }
+    }
+
+    /* === Practice Toolbar Fit & Anti-Top-Cutoff Viewport Lock === */
+    html, body {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      height: var(--app-height, 100dvh);
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    .container {
+      height: 100% !important;
+      max-height: 100% !important;
+      padding-top: max(14px, calc(env(safe-area-inset-top) + 10px)) !important;
+      padding-bottom: max(14px, calc(env(safe-area-inset-bottom) + 10px)) !important;
+      box-sizing: border-box;
+    }
+    body.is-fullscreen .container {
+      padding-top: max(14px, calc(env(safe-area-inset-top) + 10px)) !important;
+      padding-bottom: max(14px, calc(env(safe-area-inset-bottom) + 10px)) !important;
+    }
+    @media (max-width: 720px) {
+      /* Keep Learned, Due, Goal + Progress Bar, and Stats all on ONE single line */
+      .retro-hud-stats {
+        display: flex;
+        flex-wrap: nowrap !important;
+        align-items: stretch;
+        gap: 3px;
+        width: 100%;
+      }
+      .retro-hud-stats .hud-chip {
+        flex: 1 1 auto;
+        min-width: 0;
+        padding: 3px 4px;
+        gap: 3px;
+        font-size: clamp(8.5px, 2.35vw, 10px);
+        white-space: nowrap !important;
+        justify-content: center;
+      }
+      .retro-hud-stats .hud-goal-bar {
+        display: inline-block !important;
+        width: clamp(20px, 5.5vw, 34px);
+        height: 6px;
+        flex-shrink: 0;
+      }
+      #openStatsBtn {
+        flex: 0 0 auto !important;
+        padding: 3px 6px;
+      }
+
+      /* Single-line Mode (ZH | EN->ZH | AUDIO) + Toggles (Pinyin | Radicals | Traditional) */
+      .retro-ctrl-row {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px;
+        width: 100%;
+      }
+      .retro-ctrl-left,
+      .retro-ctrl-right {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center;
+        gap: 2px;
+        min-width: 0;
+      }
+      .retro-ctrl-left { flex: 1 1 auto; }
+      .retro-ctrl-right { flex: 0 0 auto; }
+      .card-mode-group {
+        display: flex;
+        flex-wrap: nowrap;
+        width: 100%;
+      }
+      .mode-btn {
+        flex: 1 1 auto;
+        font-size: clamp(8px, 2.2vw, 9.5px) !important;
+        padding: 3px 3px !important;
+        white-space: nowrap;
+      }
+      .retro-ctrl-right .btn-sm {
+        font-size: clamp(8px, 2.2vw, 9.5px) !important;
+        padding: 3px 4px !important;
+        white-space: nowrap;
+      }
+
+      /* Category slot inside Review, Practice & Words toolbars */
+      .cat-slot {
+        display: inline-flex;
+        min-width: 0;
+      }
+      .cat-slot .cat-menu-wrap,
+      .cat-slot .cat-menu-trigger {
+        width: 100%;
+        min-width: 0;
+      }
+      .cat-slot .cat-menu-trigger {
+        padding: 3px 4px !important;
+        font-size: clamp(8px, 2.15vw, 9.5px) !important;
+        gap: 3px !important;
+        white-space: nowrap !important;
+      }
+      .cat-slot .cat-menu-current {
+        white-space: nowrap !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+      }
+
+      /* Review toolbar: Queue | Category | Sort | Shuffle on ONE line */
+      #view-srs .retro-mini-toolbar {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center;
+        gap: 3px;
+      }
+      #view-srs #srsQueueInfo {
+        flex: 0 0 auto;
+        font-size: clamp(8px, 2.1vw, 9.5px);
+        padding: 2px 4px;
+      }
+      #view-srs .cat-slot { flex: 0 0 auto; }
+      #view-srs #srsSortSelect {
+        flex: 1 1 0;
+        min-width: 0;
+        font-size: clamp(8px, 2.2vw, 10px) !important;
+        padding: 3px 3px !important;
+      }
+      #view-srs #srsShuffleBtn {
+        flex: 0 0 auto;
+        font-size: clamp(8px, 2.15vw, 9.5px);
+        padding: 3px 5px;
+      }
+
+      /* Practice toolbar: Category | Status | Sort | Counter | Shuffle all on ONE line */
+      #view-practice .retro-mini-toolbar {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center;
+        gap: 2px;
+        width: 100%;
+      }
+      #view-practice .cat-slot {
+        flex: 0 0 auto;
+      }
+      #view-practice #pracStatusFilter {
+        flex: 1 1 0;
+        min-width: 0;
+        font-size: clamp(7.5px, 2.1vw, 9.5px) !important;
+        padding: 3px 2px !important;
+        letter-spacing: -0.02em;
+      }
+      #view-practice #pracSortSelect {
+        flex: 1.05 1 0;
+        min-width: 0;
+        font-size: clamp(7.5px, 2.1vw, 9.5px) !important;
+        padding: 3px 2px !important;
+        letter-spacing: -0.02em;
+      }
+      #view-practice #pracCounter {
+        flex: 0 0 auto;
+        font-size: clamp(7.5px, 2.05vw, 9px);
+        padding: 2px 3px;
+        white-space: nowrap;
+      }
+      #view-practice #pracShuffleBtn {
+        flex: 0 0 auto;
+        padding: 3px 4px;
+        font-size: clamp(7.5px, 2.1vw, 9.5px);
+        white-space: nowrap;
+      }
+
+      /* Words toolbar: Row 1 Search, Row 2 Category | Status | Sort */
+      #view-dict .cat-slot {
+        flex: 0 0 auto;
+      }
+    }
+
+    @media (min-width: 721px) {
+      .retro-ctrl-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .cat-slot {
+        display: inline-flex;
+        flex-shrink: 0;
+      }
+      .cat-slot .cat-menu-trigger {
+        padding: 4px 8px;
+        font-size: 11px;
+      }
+    }
+
+    /* === iPhone Home Screen (Standalone PWA) Top/Bottom Safe Clearance === */
+    @media (display-mode: standalone) {
+      .container,
+      body.is-fullscreen .container {
+        padding-top: max(58px, calc(env(safe-area-inset-top) + 14px)) !important;
+        padding-bottom: max(26px, calc(env(safe-area-inset-bottom) + 12px)) !important;
+        padding-left: max(12px, calc(env(safe-area-inset-left) + 8px)) !important;
+        padding-right: max(12px, calc(env(safe-area-inset-right) + 8px)) !important;
+      }
+    }
+    body.is-ios-standalone .container,
+    body.is-ios-standalone.is-fullscreen .container {
+      padding-top: max(58px, calc(env(safe-area-inset-top) + 14px)) !important;
+      padding-bottom: max(26px, calc(env(safe-area-inset-bottom) + 12px)) !important;
+      padding-left: max(12px, calc(env(safe-area-inset-left) + 8px)) !important;
+      padding-right: max(12px, calc(env(safe-area-inset-right) + 8px)) !important;
     }
   </style>
 </head>
@@ -3857,7 +4101,6 @@
     <!-- COMPACT FILTER & TOGGLE STRIP -->
     <div class="retro-ctrl-row">
       <div class="retro-ctrl-left">
-        <div id="categoryBar" class="cat-menu-wrap"></div>
         <div class="card-mode-group" role="group" aria-label="Card mode">
           <span class="mode-label">Mode:</span>
           <button type="button" class="mode-btn active" data-card-mode="zh">ZH</button>
@@ -3892,13 +4135,14 @@
     <section id="view-srs" class="view active">
       <div class="retro-mini-toolbar">
         <span class="badge" id="srsQueueInfo">Queue: 0 due</span>
+        <span id="catSlot-srs" class="cat-slot"><div id="categoryBar" class="cat-menu-wrap"></div></span>
         <select id="srsSortSelect" class="select-ctrl" aria-label="Sort review queue" style="padding:4px 8px;font-size:11px;">
-          <option value="due">Sort: Due First</option>
-          <option value="freq">Sort: Spoken Frequency</option>
-          <option value="wfreq">Sort: Written Frequency</option>
-          <option value="level">Sort: HSK Level</option>
-          <option value="pinyin">Sort: Pinyin (A–Z)</option>
-          <option value="random">Sort: Shuffled</option>
+          <option value="due">Due</option>
+          <option value="freq">Spoken</option>
+          <option value="wfreq">Written</option>
+          <option value="level">HSK</option>
+          <option value="pinyin">Pinyin</option>
+          <option value="random">Shuffled</option>
         </select>
         <button type="button" id="srsShuffleBtn" class="btn btn-sm">Shuffle</button>
       </div>
@@ -3908,26 +4152,27 @@
     <!-- VIEW 2: PRACTICE (FREE PRACTICE) -->
     <section id="view-practice" class="view">
       <div class="retro-mini-toolbar">
+        <span id="catSlot-practice" class="cat-slot"></span>
         <select id="pracStatusFilter" class="select-ctrl" aria-label="Filter practice status" style="padding:4px 8px;font-size:11px;">
-          <option value="all">All Statuses</option>
-          <option value="new">New Only</option>
-          <option value="learning">Learning Only</option>
-          <option value="learned">Learned Only</option>
-          <option value="trouble">Trouble Words (Lapsed)</option>
-          <option value="leech">Leeches (High Lapses)</option>
-          <option value="suspended">Suspended Only</option>
+          <option value="all">All</option>
+          <option value="new">New</option>
+          <option value="learning">Learning</option>
+          <option value="learned">Learned</option>
+          <option value="trouble">Trouble</option>
+          <option value="leech">Leeches</option>
+          <option value="suspended">Suspended</option>
         </select>
         <select id="pracSortSelect" class="select-ctrl" aria-label="Sort practice deck" style="padding:4px 8px;font-size:11px;">
-          <option value="freq">Sort: Spoken Frequency</option>
-          <option value="wfreq">Sort: Written Frequency</option>
-          <option value="level">Sort: HSK Level</option>
-          <option value="pinyin">Sort: Pinyin (A–Z)</option>
-          <option value="cat">Sort: Category</option>
-          <option value="len">Sort: Word Length</option>
-          <option value="random">Sort: Shuffled</option>
+          <option value="freq">Spoken</option>
+          <option value="wfreq">Written</option>
+          <option value="level">HSK</option>
+          <option value="pinyin">Pinyin</option>
+          <option value="cat">Category</option>
+          <option value="len">Length</option>
+          <option value="random">Shuffled</option>
         </select>
+        <span class="badge" id="pracCounter">1/497</span>
         <button type="button" id="pracShuffleBtn" class="btn btn-sm">Shuffle</button>
-        <span class="badge" id="pracCounter">1 / 497</span>
       </div>
       <div id="practiceContainer"></div>
     </section>
@@ -3936,28 +4181,29 @@
     <section id="view-dict" class="view">
       <div class="toolbar">
         <div class="search-wrap">
-          <input id="dictSearch" class="search-input" type="text" placeholder="Search hanzi, pinyin (tone-free ok), English, or radical..." />
+          <input id="dictSearch" class="search-input" type="text" placeholder="Search hanzi, pinyin, English, radical..." />
           <button type="button" id="dictSearchClear" class="search-clear" title="Clear search">✕</button>
         </div>
+        <span id="catSlot-dict" class="cat-slot"></span>
         <select id="dictStatusFilter" class="select-ctrl" aria-label="Filter dictionary status">
           <option value="all">All Statuses</option>
           <option value="new">New</option>
           <option value="learning">Learning</option>
           <option value="learned">Learned</option>
           <option value="due">Due Now</option>
-          <option value="trouble">Trouble Words (Lapsed)</option>
-          <option value="leech">Leeches (High Lapses)</option>
+          <option value="trouble">Trouble (Lapsed)</option>
+          <option value="leech">Leeches</option>
           <option value="suspended">Suspended</option>
-          <option value="new30">New in HSK 3.0</option>
+          <option value="new30">HSK 3.0 New</option>
         </select>
         <select id="dictSortSelect" class="select-ctrl" aria-label="Sort dictionary">
-          <option value="freq">Sort: Spoken Frequency</option>
-          <option value="wfreq">Sort: Written Frequency</option>
+          <option value="freq">Sort: Spoken Freq</option>
+          <option value="wfreq">Sort: Written Freq</option>
           <option value="level">Sort: HSK Level</option>
           <option value="pinyin">Sort: Pinyin (A–Z)</option>
           <option value="cat">Sort: Category</option>
           <option value="len">Sort: Word Length</option>
-          <option value="status">Sort: Learning Status</option>
+          <option value="status">Sort: Status</option>
         </select>
       </div>
       <div class="dict-meta">
@@ -5706,11 +5952,14 @@
       trigger.className = 'cat-menu-trigger';
       trigger.setAttribute('aria-haspopup', 'listbox');
       trigger.setAttribute('aria-expanded', String(catMenuOpen));
+      const shortCat = state.category === 'All'
+        ? 'All'
+        : state.category.split(/[\s,&\/]+/)[0];
       trigger.innerHTML = `
         <span class="cat-menu-trigger-label">
-          <span class="cat-menu-prefix">Category:</span>
-          <span class="cat-menu-current">${state.category}</span>
-          <span class="cat-menu-count">${activeCount}</span>
+          <span class="cat-menu-prefix lbl-full">Category:</span>
+          <span class="cat-menu-current"><span class="lbl-full">${state.category}</span><span class="lbl-short">${shortCat}</span></span>
+          <span class="cat-menu-count lbl-full">${activeCount}</span>
         </span>
         <span class="cat-menu-caret">▼</span>
       `;
@@ -6518,7 +6767,7 @@
         return;
       }
       const word = state.pracDeck[state.pracIndex] || state.pracDeck[0];
-      counter.textContent = `${state.pracIndex + 1} / ${state.pracDeck.length}`;
+      counter.textContent = `${state.pracIndex + 1}/${state.pracDeck.length}`;
       renderFlashcardView('practiceContainer', word, 'practice');
     }
 
@@ -6678,7 +6927,16 @@
       return Array.from(s);
     }
 
+    function mountCategoryBarForTab(tab) {
+      const catBar = document.getElementById('categoryBar');
+      const slot = document.getElementById('catSlot-' + (tab || state.tab || 'srs'));
+      if (catBar && slot && catBar.parentElement !== slot) {
+        slot.appendChild(catBar);
+      }
+    }
+
     function renderCurrentView() {
+      mountCategoryBarForTab(state.tab);
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById(`view-${state.tab}`).classList.add('active');
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === state.tab));
@@ -8018,6 +8276,31 @@
       };
       document.addEventListener('fullscreenchange', onNativeFsChange);
       document.addEventListener('webkitfullscreenchange', onNativeFsChange);
+
+      // Detect iPhone/iOS Home Screen standalone mode so top/bottom insets always clear notch, Dynamic Island & Home bar
+      const isStandalonePwa = (window.navigator && window.navigator.standalone === true) ||
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+      if (isStandalonePwa) {
+        document.body.classList.add('is-ios-standalone');
+      }
+
+      // Keep app pinned inside the live visual viewport so top UI never scrolls under browser chrome
+      const syncAppViewport = () => {
+        const vv = window.visualViewport;
+        const h = vv ? Math.round(vv.height) : window.innerHeight;
+        document.documentElement.style.setProperty('--app-height', h + 'px');
+        if (window.scrollY !== 0 || window.scrollX !== 0) {
+          window.scrollTo(0, 0);
+        }
+      };
+      syncAppViewport();
+      window.addEventListener('resize', syncAppViewport);
+      window.addEventListener('orientationchange', () => setTimeout(syncAppViewport, 120));
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncAppViewport);
+        window.visualViewport.addEventListener('scroll', syncAppViewport);
+      }
+      document.addEventListener('focusout', () => setTimeout(syncAppViewport, 80));
 
       // Prevent accidental pinch-zoom & rapid double-tap zoom on touch phones
       document.addEventListener('gesturestart', (e) => { e.preventDefault(); }, { passive: false });
