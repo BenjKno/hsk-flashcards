@@ -4055,27 +4055,27 @@
       }
     }
 
-    /* === iPhone Viewable-Area Alignment (Safari Floating Bar + Home Screen PWA) === */
+    /* === iPhone Viewable-Area Alignment (Calibrated for Safari + Home Screen PWA) === */
     body.is-ios:not(.is-ios-standalone) .container,
     body.is-ios:not(.is-ios-standalone).is-fullscreen .container {
-      padding-top: max(70px, calc(env(safe-area-inset-top) + 14px)) !important;
-      padding-bottom: max(94px, calc(env(safe-area-inset-bottom) + 60px)) !important;
+      padding-top: 10px !important;
+      padding-bottom: 66px !important;
       padding-left: max(12px, calc(env(safe-area-inset-left) + 8px)) !important;
       padding-right: max(12px, calc(env(safe-area-inset-right) + 8px)) !important;
     }
     @media (display-mode: standalone) {
       .container,
       body.is-fullscreen .container {
-        padding-top: max(76px, calc(env(safe-area-inset-top) + 20px)) !important;
-        padding-bottom: max(42px, calc(env(safe-area-inset-bottom) + 18px)) !important;
+        padding-top: 10px !important;
+        padding-bottom: 72px !important;
         padding-left: max(12px, calc(env(safe-area-inset-left) + 8px)) !important;
         padding-right: max(12px, calc(env(safe-area-inset-right) + 8px)) !important;
       }
     }
     body.is-ios-standalone .container,
     body.is-ios-standalone.is-fullscreen .container {
-      padding-top: max(76px, calc(env(safe-area-inset-top) + 20px)) !important;
-      padding-bottom: max(42px, calc(env(safe-area-inset-bottom) + 18px)) !important;
+      padding-top: 10px !important;
+      padding-bottom: 72px !important;
       padding-left: max(12px, calc(env(safe-area-inset-left) + 8px)) !important;
       padding-right: max(12px, calc(env(safe-area-inset-right) + 8px)) !important;
     }
