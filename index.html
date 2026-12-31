@@ -3169,7 +3169,7 @@
       }
       .retro-card-split {
         grid-template-columns: 1fr;
-        grid-template-rows: 1fr 1fr;
+        grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
         gap: 6px;
         min-height: 0;
       }
@@ -3860,10 +3860,12 @@
     /* === Practice Toolbar Fit & Anti-Top-Cutoff Viewport Lock === */
     html, body {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
       width: 100%;
       height: 100%;
-      height: var(--app-height, 100dvh);
       margin: 0;
       padding: 0;
       overflow: hidden;
@@ -4057,16 +4059,16 @@
     @media (display-mode: standalone) {
       .container,
       body.is-fullscreen .container {
-        padding-top: max(58px, calc(env(safe-area-inset-top) + 14px)) !important;
-        padding-bottom: max(26px, calc(env(safe-area-inset-bottom) + 12px)) !important;
+        padding-top: max(76px, calc(env(safe-area-inset-top) + 20px)) !important;
+        padding-bottom: max(38px, calc(env(safe-area-inset-bottom) + 16px)) !important;
         padding-left: max(12px, calc(env(safe-area-inset-left) + 8px)) !important;
         padding-right: max(12px, calc(env(safe-area-inset-right) + 8px)) !important;
       }
     }
     body.is-ios-standalone .container,
     body.is-ios-standalone.is-fullscreen .container {
-      padding-top: max(58px, calc(env(safe-area-inset-top) + 14px)) !important;
-      padding-bottom: max(26px, calc(env(safe-area-inset-bottom) + 12px)) !important;
+      padding-top: max(76px, calc(env(safe-area-inset-top) + 20px)) !important;
+      padding-bottom: max(38px, calc(env(safe-area-inset-bottom) + 16px)) !important;
       padding-left: max(12px, calc(env(safe-area-inset-left) + 8px)) !important;
       padding-right: max(12px, calc(env(safe-area-inset-right) + 8px)) !important;
     }
