@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" id="metaThemeColor" content="#141829" />
   <title>HSK 1–9 (3.0) Interactive Flashcards & Dictionary — 10,976 Words</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -3857,29 +3858,36 @@
       }
     }
 
-    /* === Practice Toolbar Fit & Anti-Top-Cutoff Viewport Lock === */
-    html, body {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
+    /* === Official W3C/WebKit Dynamic Viewport (100dvh) + Apple Hardware Safe-Area Insets === */
+    html {
       width: 100%;
       height: 100%;
       margin: 0;
       padding: 0;
       overflow: hidden;
+      background-color: var(--bg);
     }
-    .container {
+    body {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 100dvh;
+      max-height: 100dvh;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+    .container,
+    body.is-fullscreen .container {
       height: 100% !important;
       max-height: 100% !important;
-      padding-top: max(14px, calc(env(safe-area-inset-top) + 10px)) !important;
-      padding-bottom: max(14px, calc(env(safe-area-inset-bottom) + 10px)) !important;
+      padding-top: calc(env(safe-area-inset-top, 0px) + 8px) !important;
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 10px) !important;
+      padding-left: max(14px, calc(env(safe-area-inset-left, 0px) + 10px)) !important;
+      padding-right: max(14px, calc(env(safe-area-inset-right, 0px) + 10px)) !important;
       box-sizing: border-box;
-    }
-    body.is-fullscreen .container {
-      padding-top: max(14px, calc(env(safe-area-inset-top) + 10px)) !important;
-      padding-bottom: max(14px, calc(env(safe-area-inset-bottom) + 10px)) !important;
     }
     @media (max-width: 720px) {
       /* Keep Learned, Due, Goal + Progress Bar, and Stats all on ONE single line */
@@ -4095,52 +4103,41 @@
       }
     }
 
-    /* === Wide-Screen Tight Vertical Fit (Eliminate Bottom Gap on Desktop / iPad / Landscape) === */
-    @media (min-width: 721px) {
-      .container,
-      body.is-fullscreen .container {
-        padding-top: max(10px, env(safe-area-inset-top)) !important;
-        padding-bottom: max(10px, env(safe-area-inset-bottom)) !important;
-        padding-left: max(14px, env(safe-area-inset-left)) !important;
-        padding-right: max(14px, env(safe-area-inset-right)) !important;
-      }
-    }
-
-    /* === iPhone Portrait Viewable-Area Alignment (Calibrated for Safari + Home Screen PWA) === */
+    /* === Official Apple HIG Hardware Safe-Area & Rounded-Corner Clearance (Portrait iPhone) === */
     @media (max-width: 720px) and (orientation: portrait) {
+      /* Regular iOS Safari: 100dvh already sits above Safari's bottom bar; add modest safe-area breathing room */
       body.is-ios:not(.is-ios-standalone) .container,
       body.is-ios:not(.is-ios-standalone).is-fullscreen .container {
-        padding-top: 10px !important;
-        padding-bottom: 66px !important;
-        padding-left: max(12px, calc(env(safe-area-inset-left) + 8px)) !important;
-        padding-right: max(12px, calc(env(safe-area-inset-right) + 8px)) !important;
+        padding-top: calc(env(safe-area-inset-top, 0px) + 8px) !important;
+        padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 14px) !important;
+        padding-left: max(14px, calc(env(safe-area-inset-left, 0px) + 12px)) !important;
+        padding-right: max(14px, calc(env(safe-area-inset-right, 0px) + 12px)) !important;
       }
+      /* iPhone Home Screen Standalone (black-translucent): env(safe-area-inset-top/bottom) provide exact hardware
+         Dynamic Island/Notch & Home Indicator insets; +14px bottom & 16px side insets clear the curved bezel corners */
       body.is-ios-standalone .container,
       body.is-ios-standalone.is-fullscreen .container {
-        padding-top: 10px !important;
-        padding-bottom: 72px !important;
-        padding-left: max(12px, calc(env(safe-area-inset-left) + 8px)) !important;
-        padding-right: max(12px, calc(env(safe-area-inset-right) + 8px)) !important;
+        padding-top: calc(env(safe-area-inset-top, 0px) + 8px) !important;
+        padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 16px) !important;
+        padding-left: max(16px, calc(env(safe-area-inset-left, 0px) + 14px)) !important;
+        padding-right: max(16px, calc(env(safe-area-inset-right, 0px) + 14px)) !important;
       }
     }
 
-    /* === Crisp Top Bar & Modal Compositing Isolation (Prevents Blurry Top Row After Closing Modals) === */
+    /* === Crisp Top Bar & Clean Modal Layering (No Root Fixed-HTML Compositor Blur) === */
     .retro-topbar {
       position: relative;
-      z-index: 2;
-      isolation: isolate;
+      z-index: 1;
       transform: none !important;
-      will-change: auto;
       -webkit-font-smoothing: antialiased;
     }
     .retro-nav-btn {
       transition: none !important;
-      will-change: auto;
       -webkit-font-smoothing: antialiased;
     }
     .modal-backdrop {
       overscroll-behavior: contain;
-      contain: layout style paint;
+      background: rgba(0, 0, 0, 0.52);
     }
     .modal {
       overscroll-behavior: contain;
@@ -6539,17 +6536,11 @@
           document.activeElement.blur();
         }
       } catch (e) {}
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
       if (window.scrollY !== 0 || window.scrollX !== 0) {
         window.scrollTo(0, 0);
       }
-      requestAnimationFrame(() => {
-        const topBar = document.querySelector('.retro-topbar');
-        if (topBar) {
-          topBar.style.display = 'none';
-          void topBar.offsetHeight;
-          topBar.style.display = '';
-        }
-      });
     }
 
     function closeStrokeModal() {
