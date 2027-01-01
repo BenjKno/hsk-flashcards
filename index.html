@@ -3947,9 +3947,10 @@
         white-space: nowrap;
       }
 
-      /* Category slot inside Review, Practice & Words toolbars */
+      /* Category slot inside Review, Practice & Words toolbars: wide enough for full category titles */
       .cat-slot {
         display: inline-flex;
+        flex: 1 1 0;
         min-width: 0;
       }
       .cat-slot .cat-menu-wrap,
@@ -3958,10 +3959,18 @@
         min-width: 0;
       }
       .cat-slot .cat-menu-trigger {
-        padding: 3px 4px !important;
-        font-size: clamp(8px, 2.15vw, 9.5px) !important;
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 3px 5px !important;
+        font-size: clamp(7.5px, 2.1vw, 9.5px) !important;
         gap: 3px !important;
         white-space: nowrap !important;
+      }
+      .cat-slot .cat-menu-trigger-label {
+        display: inline-flex;
+        align-items: center;
+        min-width: 0;
       }
       .cat-slot .cat-menu-current {
         white-space: nowrap !important;
@@ -3969,32 +3978,38 @@
         text-overflow: clip !important;
       }
 
-      /* Review toolbar: Queue | Category | Sort | Shuffle on ONE line */
+      /* Review toolbar: Queue | Category (full title) | Sort (fitted to text) | Shuffle on ONE line */
       #view-srs .retro-mini-toolbar {
         display: flex !important;
         flex-wrap: nowrap !important;
         align-items: center;
-        gap: 3px;
+        gap: 4px;
       }
       #view-srs #srsQueueInfo {
         flex: 0 0 auto;
-        font-size: clamp(8px, 2.1vw, 9.5px);
+        font-size: clamp(8px, 2.05vw, 9.5px);
         padding: 2px 4px;
+        white-space: nowrap;
       }
-      #view-srs .cat-slot { flex: 0 0 auto; }
-      #view-srs #srsSortSelect {
+      #view-srs .cat-slot {
         flex: 1 1 0;
         min-width: 0;
-        font-size: clamp(8px, 2.2vw, 10px) !important;
-        padding: 3px 3px !important;
+      }
+      #view-srs #srsSortSelect {
+        flex: 0 0 auto !important;
+        width: auto !important;
+        min-width: 0 !important;
+        font-size: clamp(8px, 2.15vw, 9.5px) !important;
+        padding: 3px 5px !important;
       }
       #view-srs #srsShuffleBtn {
         flex: 0 0 auto;
-        font-size: clamp(8px, 2.15vw, 9.5px);
+        font-size: clamp(8px, 2.1vw, 9.5px);
         padding: 3px 5px;
+        white-space: nowrap;
       }
 
-      /* Practice toolbar: Category | Status | Sort | Counter | Shuffle all on ONE line */
+      /* Practice toolbar: Category (full title) | Status | Sort (fitted) | Counter | Shuffle all on ONE line */
       #view-practice .retro-mini-toolbar {
         display: flex !important;
         flex-wrap: nowrap !important;
@@ -4003,38 +4018,52 @@
         width: 100%;
       }
       #view-practice .cat-slot {
-        flex: 0 0 auto;
-      }
-      #view-practice #pracStatusFilter {
         flex: 1 1 0;
         min-width: 0;
-        font-size: clamp(7.5px, 2.1vw, 9.5px) !important;
-        padding: 3px 2px !important;
+      }
+      #view-practice .cat-slot .cat-menu-trigger {
+        font-size: clamp(7px, 1.95vw, 9px) !important;
+        padding: 3px 4px !important;
+      }
+      #view-practice #pracStatusFilter {
+        flex: 0 0 auto !important;
+        width: auto !important;
+        min-width: 0 !important;
+        font-size: clamp(7.5px, 2vw, 9px) !important;
+        padding: 3px 3px !important;
         letter-spacing: -0.02em;
       }
       #view-practice #pracSortSelect {
-        flex: 1.05 1 0;
-        min-width: 0;
-        font-size: clamp(7.5px, 2.1vw, 9.5px) !important;
-        padding: 3px 2px !important;
+        flex: 0 0 auto !important;
+        width: auto !important;
+        min-width: 0 !important;
+        font-size: clamp(7.5px, 2vw, 9px) !important;
+        padding: 3px 3px !important;
         letter-spacing: -0.02em;
       }
       #view-practice #pracCounter {
         flex: 0 0 auto;
-        font-size: clamp(7.5px, 2.05vw, 9px);
+        font-size: clamp(7.5px, 2vw, 9px);
         padding: 2px 3px;
         white-space: nowrap;
       }
       #view-practice #pracShuffleBtn {
         flex: 0 0 auto;
         padding: 3px 4px;
-        font-size: clamp(7.5px, 2.1vw, 9.5px);
+        font-size: clamp(7.5px, 2vw, 9px);
         white-space: nowrap;
       }
 
-      /* Words toolbar: Row 1 Search, Row 2 Category | Status | Sort */
+      /* Words toolbar: Row 1 Search, Row 2 Category (full title) | Status | Sort (fitted) */
       #view-dict .cat-slot {
-        flex: 0 0 auto;
+        flex: 1 1 0;
+        min-width: 0;
+      }
+      #view-dict #dictStatusFilter,
+      #view-dict #dictSortSelect {
+        flex: 0 1 auto !important;
+        width: auto !important;
+        min-width: 0 !important;
       }
     }
 
@@ -4047,37 +4076,74 @@
       }
       .cat-slot {
         display: inline-flex;
-        flex-shrink: 0;
+        flex: 0 0 auto;
       }
       .cat-slot .cat-menu-trigger {
+        min-width: 215px;
+        justify-content: space-between;
         padding: 4px 8px;
         font-size: 11px;
       }
+      #srsSortSelect,
+      #pracSortSelect,
+      #pracStatusFilter,
+      #dictSortSelect,
+      #dictStatusFilter {
+        flex: 0 0 auto !important;
+        width: auto !important;
+        min-width: 0 !important;
+      }
     }
 
-    /* === iPhone Viewable-Area Alignment (Calibrated for Safari + Home Screen PWA) === */
-    body.is-ios:not(.is-ios-standalone) .container,
-    body.is-ios:not(.is-ios-standalone).is-fullscreen .container {
-      padding-top: 10px !important;
-      padding-bottom: 66px !important;
-      padding-left: max(12px, calc(env(safe-area-inset-left) + 8px)) !important;
-      padding-right: max(12px, calc(env(safe-area-inset-right) + 8px)) !important;
-    }
-    @media (display-mode: standalone) {
+    /* === Wide-Screen Tight Vertical Fit (Eliminate Bottom Gap on Desktop / iPad / Landscape) === */
+    @media (min-width: 721px) {
       .container,
       body.is-fullscreen .container {
+        padding-top: max(10px, env(safe-area-inset-top)) !important;
+        padding-bottom: max(10px, env(safe-area-inset-bottom)) !important;
+        padding-left: max(14px, env(safe-area-inset-left)) !important;
+        padding-right: max(14px, env(safe-area-inset-right)) !important;
+      }
+    }
+
+    /* === iPhone Portrait Viewable-Area Alignment (Calibrated for Safari + Home Screen PWA) === */
+    @media (max-width: 720px) and (orientation: portrait) {
+      body.is-ios:not(.is-ios-standalone) .container,
+      body.is-ios:not(.is-ios-standalone).is-fullscreen .container {
+        padding-top: 10px !important;
+        padding-bottom: 66px !important;
+        padding-left: max(12px, calc(env(safe-area-inset-left) + 8px)) !important;
+        padding-right: max(12px, calc(env(safe-area-inset-right) + 8px)) !important;
+      }
+      body.is-ios-standalone .container,
+      body.is-ios-standalone.is-fullscreen .container {
         padding-top: 10px !important;
         padding-bottom: 72px !important;
         padding-left: max(12px, calc(env(safe-area-inset-left) + 8px)) !important;
         padding-right: max(12px, calc(env(safe-area-inset-right) + 8px)) !important;
       }
     }
-    body.is-ios-standalone .container,
-    body.is-ios-standalone.is-fullscreen .container {
-      padding-top: 10px !important;
-      padding-bottom: 72px !important;
-      padding-left: max(12px, calc(env(safe-area-inset-left) + 8px)) !important;
-      padding-right: max(12px, calc(env(safe-area-inset-right) + 8px)) !important;
+
+    /* === Crisp Top Bar & Modal Compositing Isolation (Prevents Blurry Top Row After Closing Modals) === */
+    .retro-topbar {
+      position: relative;
+      z-index: 2;
+      isolation: isolate;
+      transform: none !important;
+      will-change: auto;
+      -webkit-font-smoothing: antialiased;
+    }
+    .retro-nav-btn {
+      transition: none !important;
+      will-change: auto;
+      -webkit-font-smoothing: antialiased;
+    }
+    .modal-backdrop {
+      overscroll-behavior: contain;
+      contain: layout style paint;
+    }
+    .modal {
+      overscroll-behavior: contain;
     }
   </style>
 </head>
@@ -5625,14 +5691,25 @@
       }
     }
 
-    // Audio pronunciation (dual-engine: HTML5 online Mandarin TTS + fixed speechSynthesis fallback)
+    // Audio pronunciation (iOS-safe synchronous speechSynthesis + persistent Audio element fallback)
     let activeAudio = null;
+    let sharedAudio = null;
     let activeAudioTimer = null;
+    let activeUtterance = null;
     let audioReqId = 0;
     let cachedVoices = [];
+    let audioGestureUnlocked = false;
+    const isIOSAudioEnv = typeof navigator !== 'undefined' && (
+      /iPad|iPhone|iPod/.test(navigator.userAgent || '') ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+    );
+
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       const loadVoices = () => {
-        try { cachedVoices = window.speechSynthesis.getVoices() || []; } catch (e) {}
+        try {
+          const list = window.speechSynthesis.getVoices() || [];
+          if (list.length) cachedVoices = list;
+        } catch (e) {}
       };
       loadVoices();
       if (typeof window.speechSynthesis.addEventListener === 'function') {
@@ -5642,6 +5719,34 @@
       }
     }
 
+    function getSharedAudio() {
+      if (!sharedAudio) {
+        sharedAudio = new Audio();
+        sharedAudio.playsInline = true;
+        sharedAudio.preload = 'auto';
+      }
+      return sharedAudio;
+    }
+
+    function unlockAudioOnFirstGesture() {
+      if (audioGestureUnlocked) return;
+      audioGestureUnlocked = true;
+      try {
+        getSharedAudio();
+      } catch (e) {}
+      if ('speechSynthesis' in window) {
+        try {
+          const v = window.speechSynthesis.getVoices();
+          if (v && v.length) cachedVoices = v;
+        } catch (e) {}
+      }
+    }
+    if (typeof window !== 'undefined') {
+      ['touchstart', 'pointerdown', 'click'].forEach(ev => {
+        window.addEventListener(ev, unlockAudioOnFirstGesture, { once: true, capture: true, passive: true });
+      });
+    }
+
     function stopAllAudio() {
       audioReqId += 1;
       if (activeAudioTimer) {
@@ -5649,7 +5754,7 @@
         activeAudioTimer = null;
       }
       if (activeAudio) {
-        try { activeAudio.pause(); activeAudio.removeAttribute('src'); activeAudio.load(); } catch (e) {}
+        try { activeAudio.pause(); } catch (e) {}
         activeAudio = null;
       }
       if ('speechSynthesis' in window) {
@@ -5659,51 +5764,69 @@
           }
         } catch (e) {}
       }
+      activeUtterance = null;
     }
 
     function getChineseVoices() {
-      const voices = ('speechSynthesis' in window && window.speechSynthesis.getVoices && window.speechSynthesis.getVoices()) || cachedVoices || [];
-      const zh = voices.filter(v => /^(zh|cmn)/i.test(v.lang || '') || /chinese|mandarin|普通话|中文|tingting|xiaoxiao|meijia/i.test(v.name || ''));
+      let voices = [];
+      if ('speechSynthesis' in window && typeof window.speechSynthesis.getVoices === 'function') {
+        try { voices = window.speechSynthesis.getVoices() || []; } catch (e) {}
+      }
+      if (!voices.length) voices = cachedVoices || [];
+      else cachedVoices = voices;
+      const zh = voices.filter(v => /^(zh|cmn)/i.test(v.lang || '') || /chinese|mandarin|普通话|中文|tingting|ting-ting|xiaoxiao|meijia|sin-ji/i.test(v.name || ''));
       const score = (v) => {
         let s = 0;
         const n = (v.name || '').toLowerCase();
         const l = (v.lang || '').toLowerCase();
         if (/zh[-_]cn|cmn[-_]hans/i.test(l)) s += 40;
         else if (/^zh/i.test(l)) s += 20;
-        if (/neural|natural|premium|enhanced|siri|google|xiaoxiao|yunxi|tingting|meijia/i.test(n)) s += 30;
-        if (v.localService) s += 5;
+        if (/neural|natural|premium|enhanced|siri|google|xiaoxiao|yunxi|tingting|ting-ting|meijia/i.test(n)) s += 30;
+        if (v.localService) s += 10;
         return s;
       };
       return zh.sort((a, b) => score(b) - score(a) || (a.name || '').localeCompare(b.name || ''));
     }
 
-    function speakWithDeviceVoice(text) {
-      if (!('speechSynthesis' in window)) {
-        showToast('Audio playback is unavailable in this browser.');
-        return;
+    function speakWithDeviceVoice(text, silentOnFail = false) {
+      if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+        if (!silentOnFail) showToast('Audio playback is unavailable in this browser.');
+        return false;
       }
       try {
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = 'zh-CN';
-        utter.rate = state.speechRate;
+        utter.volume = 1.0;
+        utter.rate = Math.max(0.5, Math.min(1.5, Number(state.speechRate) || 0.9));
         const zhVoices = getChineseVoices();
         let zhVoice = null;
         if (state.audioVoice) {
           zhVoice = zhVoices.find(v => v.voiceURI === state.audioVoice || v.name === state.audioVoice) || null;
         }
         if (!zhVoice) zhVoice = zhVoices[0] || null;
-        if (zhVoice) utter.voice = zhVoice;
-        utter.onerror = () => {
-          showToast('No Chinese voice available — check device volume or voice packs.');
+        if (zhVoice) {
+          utter.voice = zhVoice;
+          if (zhVoice.lang) utter.lang = zhVoice.lang;
+        }
+        utter.onend = () => {
+          if (activeUtterance === utter) activeUtterance = null;
         };
-        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
-        setTimeout(() => {
-          try { window.speechSynthesis.speak(utter); } catch (e) {
-            showToast('Unable to play pronunciation audio.');
-          }
-        }, 40);
+        utter.onerror = (ev) => {
+          if (activeUtterance === utter) activeUtterance = null;
+          const err = ev && ev.error ? String(ev.error) : '';
+          if (err === 'interrupted' || err === 'canceled') return;
+          if (!silentOnFail) showToast('Check device volume / silent switch or Chinese voice pack.');
+        };
+        activeUtterance = utter;
+        if (window.speechSynthesis.paused) {
+          try { window.speechSynthesis.resume(); } catch (e) {}
+        }
+        // Speak synchronously inside the user tap gesture so iOS Safari & Home Screen PWA never block it
+        window.speechSynthesis.speak(utter);
+        return true;
       } catch (e) {
-        showToast('Unable to play audio on this device.');
+        if (!silentOnFail) showToast('Unable to play audio on this device.');
+        return false;
       }
     }
 
@@ -5711,10 +5834,6 @@
       if (!text) return;
       stopAllAudio();
       const reqId = audioReqId;
-      if (state.audioSource === 'device' || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
-        speakWithDeviceVoice(text);
-        return;
-      }
       const matchedWord = HSK_DATA.find(x => x.w === text || x.t === text);
       const customTpl = (state.customAudioUrl || '').trim();
       let customUrl = '';
@@ -5723,74 +5842,77 @@
           .replace(/\{word\}/g, encodeURIComponent(matchedWord.w))
           .replace(/\{id\}/g, String(matchedWord.id));
       }
-      const ttsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&tl=zh-CN&client=tw-ob&q=${encodeURIComponent(text)}`;
-      let triedCustom = false;
+
+      const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+      const hasLocalZhVoice = getChineseVoices().length > 0;
+
+      // On iOS (Safari & Home Screen PWA), offline, Device-only mode, or when a native Chinese voice is ready
+      // (and no custom audio pack URL is configured), speak synchronously with native speechSynthesis for
+      // instant, gesture-safe, zero-CORS playback.
+      if (!customUrl && (state.audioSource === 'device' || isOffline || isIOSAudioEnv || hasLocalZhVoice)) {
+        if (speakWithDeviceVoice(text, !isOffline && state.audioSource === 'auto')) return;
+      }
+
+      const urls = [];
+      if (customUrl) urls.push(customUrl);
+      if (!isOffline && state.audioSource !== 'device') {
+        urls.push(`https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(text)}&le=zh`);
+        urls.push(`https://translate.google.com/translate_tts?ie=UTF-8&tl=zh-CN&client=tw-ob&q=${encodeURIComponent(text)}`);
+      }
+
+      let idx = 0;
       let fellBack = false;
-      const fallback = () => {
+      const tryNext = () => {
         if (reqId !== audioReqId) return;
-        if (customUrl && !triedCustom) {
-          triedCustom = true;
-          if (activeAudioTimer) { clearTimeout(activeAudioTimer); activeAudioTimer = null; }
-          if (activeAudio) {
-            try { activeAudio.pause(); } catch (e) {}
-            activeAudio = null;
+        if (activeAudioTimer) { clearTimeout(activeAudioTimer); activeAudioTimer = null; }
+        if (idx < urls.length) {
+          const url = urls[idx++];
+          try {
+            const audio = getSharedAudio();
+            audio.onplaying = null;
+            audio.onended = null;
+            audio.onerror = null;
+            audio.pause();
+            audio.referrerPolicy = 'no-referrer';
+            audio.src = url;
+            audio.playbackRate = Math.max(0.5, Math.min(1.5, Number(state.speechRate) || 0.9));
+            activeAudio = audio;
+
+            activeAudioTimer = setTimeout(() => {
+              if (reqId !== audioReqId) return;
+              if (audio.paused && audio.readyState < 2) tryNext();
+            }, 2200);
+
+            audio.onplaying = () => {
+              if (reqId === audioReqId && activeAudioTimer) { clearTimeout(activeAudioTimer); activeAudioTimer = null; }
+            };
+            audio.onended = () => {
+              if (reqId === audioReqId && activeAudioTimer) { clearTimeout(activeAudioTimer); activeAudioTimer = null; }
+              if (activeAudio === audio) activeAudio = null;
+            };
+            audio.onerror = () => {
+              if (reqId !== audioReqId) return;
+              tryNext();
+            };
+
+            const p = audio.play();
+            if (p && typeof p.catch === 'function') {
+              p.catch(() => {
+                if (reqId !== audioReqId) return;
+                tryNext();
+              });
+            }
+          } catch (e) {
+            tryNext();
           }
-          playAudioUrl(ttsUrl);
           return;
         }
         if (fellBack) return;
         fellBack = true;
-        if (activeAudioTimer) { clearTimeout(activeAudioTimer); activeAudioTimer = null; }
-        if (activeAudio) {
-          try { activeAudio.pause(); } catch (e) {}
-          activeAudio = null;
-        }
         speakWithDeviceVoice(text);
       };
 
-      const playAudioUrl = (url) => {
-        try {
-          const audio = new Audio();
-          audio.referrerPolicy = 'no-referrer';
-          audio.preload = 'auto';
-          audio.playbackRate = state.speechRate;
-          activeAudio = audio;
-
-          activeAudioTimer = setTimeout(() => {
-            if (reqId !== audioReqId) return;
-            if (audio.paused && audio.readyState < 2) fallback();
-          }, 2500);
-
-          audio.addEventListener('playing', () => {
-            if (reqId === audioReqId && activeAudioTimer) { clearTimeout(activeAudioTimer); activeAudioTimer = null; }
-          }, { once: true });
-          audio.addEventListener('ended', () => {
-            if (reqId === audioReqId && activeAudioTimer) { clearTimeout(activeAudioTimer); activeAudioTimer = null; }
-            if (activeAudio === audio) activeAudio = null;
-          }, { once: true });
-          audio.addEventListener('error', () => {
-            if (reqId !== audioReqId) return;
-            fallback();
-          }, { once: true });
-
-          audio.src = url;
-          const p = audio.play();
-          if (p && typeof p.catch === 'function') {
-            p.catch(() => {
-              if (reqId !== audioReqId) return;
-              fallback();
-            });
-          }
-        } catch (e) {
-          fallback();
-        }
-      };
-      if (customUrl) {
-        playAudioUrl(customUrl);
-      } else {
-        triedCustom = true;
-        playAudioUrl(ttsUrl);
-      }
+      tryNext();
     }
 
     // Sorting helper
@@ -5961,13 +6083,10 @@
       trigger.className = 'cat-menu-trigger';
       trigger.setAttribute('aria-haspopup', 'listbox');
       trigger.setAttribute('aria-expanded', String(catMenuOpen));
-      const shortCat = state.category === 'All'
-        ? 'All'
-        : state.category.split(/[\s,&\/]+/)[0];
       trigger.innerHTML = `
         <span class="cat-menu-trigger-label">
           <span class="cat-menu-prefix lbl-full">Category:</span>
-          <span class="cat-menu-current"><span class="lbl-full">${state.category}</span><span class="lbl-short">${shortCat}</span></span>
+          <span class="cat-menu-current">${state.category}</span>
           <span class="cat-menu-count lbl-full">${activeCount}</span>
         </span>
         <span class="cat-menu-caret">▼</span>
@@ -6414,10 +6533,32 @@
       requestAnimationFrame(() => requestAnimationFrame(() => attachStrokePanelListeners(body, word, 'modal')));
     }
 
+    function refreshAfterModalClose(modalEl) {
+      try {
+        if (modalEl && document.activeElement && modalEl.contains(document.activeElement)) {
+          document.activeElement.blur();
+        }
+      } catch (e) {}
+      if (window.scrollY !== 0 || window.scrollX !== 0) {
+        window.scrollTo(0, 0);
+      }
+      requestAnimationFrame(() => {
+        const topBar = document.querySelector('.retro-topbar');
+        if (topBar) {
+          topBar.style.display = 'none';
+          void topBar.offsetHeight;
+          topBar.style.display = '';
+        }
+      });
+    }
+
     function closeStrokeModal() {
       const modal = document.getElementById('strokeModal');
+      const body = document.getElementById('strokeModalBody');
       if (modal) modal.classList.remove('open');
+      if (body) body.innerHTML = '';
       activeStrokeWord = null;
+      refreshAfterModalClose(modal);
     }
 
     window.addEventListener('resize', () => {
@@ -7969,7 +8110,7 @@
         switchSettingsTab(initialTab || state.settingsTab || 'srs');
         settingsModal.classList.add('open');
       };
-      const closeSettings = () => { listeningHotkeyAction = null; settingsModal.classList.remove('open'); };
+      const closeSettings = () => { listeningHotkeyAction = null; settingsModal.classList.remove('open'); refreshAfterModalClose(settingsModal); };
       document.getElementById('openSettingsBtn').addEventListener('click', () => openSettings(state.settingsTab));
       document.getElementById('closeSettingsBtn').addEventListener('click', closeSettings);
       settingsModal.addEventListener('click', (e) => { if (e.target === settingsModal) closeSettings(); });
@@ -8294,7 +8435,7 @@
       if (isIOSDevice) {
         document.body.classList.add('is-ios');
       }
-      if (isStandalonePwa) {
+      if (isIOSDevice && isStandalonePwa) {
         document.body.classList.add('is-ios-standalone');
       }
 
@@ -8337,7 +8478,7 @@
         renderAnalyticsModal();
         statsModal.classList.add('open');
       };
-      const closeStats = () => statsModal.classList.remove('open');
+      const closeStats = () => { statsModal.classList.remove('open'); refreshAfterModalClose(statsModal); };
       const openStatsBtn = document.getElementById('openStatsBtn');
       if (openStatsBtn) {
         openStatsBtn.addEventListener('click', openStats);
@@ -8514,7 +8655,7 @@
           return;
         }
         if (e.key === 'Escape') {
-          settingsModal.classList.remove('open');
+          settingsModal.classList.remove('open'); refreshAfterModalClose(settingsModal);
           resetModal.classList.remove('open');
           closeStrokeModal();
           return;
